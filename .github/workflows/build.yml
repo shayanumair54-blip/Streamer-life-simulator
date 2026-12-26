@@ -13,8 +13,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y zip unzip autoconf automake libtool pkg-config cmake zlib1g-dev libncurses5-dev libffi-dev libssl-dev
           pip install buildozer==1.5.0 cython==3.0.11 setuptools
-          unzip -o jarvis_ultron_android.zip
-          cd jarvis_ultron_android
+          unzip -o anti.zip -d app
+          cd "$(dirname "$(find app -name buildozer.spec | head -n 1)")"
+          sed -i 's/^title = .*/title = Streamer Life Simulator/' buildozer.spec
+          sed -i 's/^package.name = .*/package.name = streamerlifesimulator/' buildozer.spec
           buildozer android debug
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp bin/*.apk "$GITHUB_WORKSPACE/out/StreamerLifeSimulator.apk"
       - uses: actions/upload-artifact@v4
-        with: {name: jarvis-apk, path: jarvis_ultron_android/bin/*.apk}
+        with: {name: StreamerLifeSimulator, path: out/StreamerLifeSimulator.apk}
